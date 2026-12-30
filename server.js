@@ -47,7 +47,7 @@ http.createServer((req, res) => {
       send(res, 200, { reply: d.candidates[0].content.parts.map(p => p.text || "").join("") });
     } catch (e) {
       console.error(e.message);
-      send(res, 500, { error: "উত্তর আসেনি, আবার চেষ্টা করুন।" });
+            send(res, 500, { error: "কারণ: " + String(e.message).replaceAll(KEY, "***").slice(0, 300) });
     }
   });
 }).listen(process.env.PORT || 3000, () => console.log("Sallnl চলছে"));
